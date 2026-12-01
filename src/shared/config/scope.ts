@@ -35,8 +35,8 @@ export type Scope = {
   flavorTextVersions: readonly string[]
   /** 지방 도감 목록 (TASK-019) */
   pokedexes: readonly PokedexInfo[]
-  /** 실전 세팅에 쓰는 Smogon 세대 (data.pkmn.cc sets/gen{N}.json) */
-  smogon: { generation: number }
+  /** generation은 기존 단일 세대 API용, generations는 세대별 실전 세팅용 (TASK-025) */
+  smogon: { generation: number; generations: readonly number[] }
 }
 
 export const SCOPE: Scope = scope

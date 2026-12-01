@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { smogonGenerations, supportsSmogonForm } from '@/features/battle-tools/model/generations'
+import { SMOGON_GENERATIONS, smogonGenerations, supportsSmogonForm } from '@/features/battle-tools/model/generations'
 
 describe('Smogon 세대 설정 호환 (TASK-025 / TC-06)', () => {
+  it('실제 공통 설정에서 9·8·7·6세대를 활성화한다 (CR-025-SMOGON-SCOPE)', () => {
+    expect(smogonGenerations()).toEqual([9, 8, 7, 6])
+    expect(SMOGON_GENERATIONS).toEqual([9, 8, 7, 6])
+  })
+
   it('새 설정을 최신순·중복 없이 읽으며 단일 세대 설정도 지원한다', () => {
     expect(smogonGenerations({ smogon: { generation: 6, generations: [6, 9, 7, 8, 9] } })).toEqual([9, 8, 7, 6])
     expect(smogonGenerations({ smogon: { generation: 6 } })).toEqual([6])

@@ -79,5 +79,5 @@
     { "name": "kitakami", "label": "북신의 고장", "region": "paldea" },
     { "name": "blueberry", "label": "블루베리", "region": "paldea" }
   ],
-  "smogon": { "generation": 6 }
+  "smogon": { "generation": 6, "generations": [9, 8, 7, 6] }
 }
