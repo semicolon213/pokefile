@@ -1,0 +1,26 @@
+
+> pokefile@0.0.0 build
+> tsc -b && vite build
+
+npm.cmd : failed to load config from C:\Users\srsra\AppData\Local\Temp\pokefile-task015-0cc50a3-20261201\source\vite.co
+nfig.ts
+위치 줄:2 문자:1
++ npm.cmd run build *> '../build.log'; $qaExit=$LASTEXITCODE; Get-Conte ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (failed to load ...\vite.config.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+error during build:
+Error: ENOSPC: no space left on device, write
+    at async write (node:internal/fs/promises:802:8)
+    at async writeFileHandle (node:internal/fs/promises:505:7)
+    at async loadConfigFromBundledFile (file:///D:/claude/pokefile/node_modules/vite/dist/node/chunks/node.js:38258:3)
+    at async bundleAndLoadConfigFile (file:///D:/claude/pokefile/node_modules/vite/dist/node/chunks/node.js:38106:21)
+    at async loadConfigFromFile (file:///D:/claude/pokefile/node_modules/vite/dist/node/chunks/node.js:38066:42)
+    at async resolveConfig (file:///D:/claude/pokefile/node_modules/vite/dist/node/chunks/node.js:37668:22)
+    at async createBuilder (file:///D:/claude/pokefile/node_modules/vite/dist/node/chunks/node.js:35245:17)
+    at async CAC.<anonymous> (file:///D:/claude/pokefile/node_modules/vite/dist/node/cli.js:779:19) {
+  errno: -4055,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
