@@ -1,0 +1,15 @@
+PASS eevee-branches-current-and-navigation {"source":"live API","expectedIds":[133,134,135,136,196,197,470,471,700],"links":[{"text":"#0133이브이","href":"#/pokemon/133","current":"page"},{"text":"#0134샤미드","href":"#/pokemon/134","current":null},{"text":"#0135쥬피썬더","href":"#/pokemon/135","current":null},{"text":"#0136부스터","href":"#/pokemon/136","current":null},{"text":"#0196에브이","href":"#/pokemon/196","current":null},{"text":"#0197블래키","href":"#/pokemon/197","current":null},{"text":"#0470리피아","href":"#/pokemon/470","current":null},{"text":"#0471글레이시아","href":"#/pokemon/471","current":null},{"text":"#0700님피아","href":"#/pokemon/700","current":null}],"navigation":"http://127.0.0.1:4186/pokefile/#/pokemon/700"}
+PASS generation9-kingambit {"links":["#0624자망칼","#0625절각참","#0983대도각참"],"destination":"http://127.0.0.1:4186/pokefile/#/pokemon/983"}
+PASS single-stage-tauros {"text":"진화\n\n진화하지 않는 포켓몬입니다."}
+PASS pikachu-red-korean-keyboard-and-game-filter {"rows":["상록숲풀숲·동굴Lv.3~5","발전소풀숲·동굴Lv.20~24"],"APIrange":[3,5],"keyboard":"Enter opens, Space closes","reload":"red retained"}
+PASS slowpoke-dlc-and-games-without-data {"source":"live API","dlcRecords":1,"distinctLocations":1,"noDataGames":["brilliant-diamond","shining-pearl","legends-arceus","scarlet","violet","legends-za"]}
+PASS synthetic-grouping-min-max-methods-and-unknown {"source":"synthetic fixture","rows":["달맞이산풀숲·동굴 · 낡은낚싯대Lv.7~12","Qa Unknown기타Lv.21~24"]}
+PASS synthetic-encounter-loading-error-retry-isolation {"source":"synthetic failure then recovery","calls":3,"otherSections":"heading and evolution usable"}
+PASS synthetic-encounter-empty-200 {"source":"synthetic empty response","status":200}
+PASS synthetic-encounter-empty-404 {"source":"synthetic empty response","status":404}
+PASS synthetic-evolution-error-retry-isolation {"source":"synthetic failure using captured live chain","recovery":"evolution links restored"}
+PASS responsive-320-light {"metrics":{"viewport":320,"document":320,"theme":"light"},"branchCount":9}
+PASS responsive-320-dark {"metrics":{"viewport":320,"document":320,"theme":"dark"},"branchCount":9}
+PASS responsive-390-light {"metrics":{"viewport":390,"document":390,"theme":"light"},"branchCount":9}
+PASS responsive-390-dark {"metrics":{"viewport":390,"document":390,"theme":"dark"},"branchCount":9}
+SUMMARY 14 PASS 0 FAIL
