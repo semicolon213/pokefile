@@ -1,5 +1,65 @@
 # TASK-025 — 실전 세팅 세대 탭·폼 매핑
 
+## CR-025-KO-NATURE-ITEM — 실전 성격·도구 한국어 표시 (2026-12-02)
+
+- 사용자 승인: 앞서 API 누락 도구 48개 번역을 요청했고, 이번에 `성격이랑 도구 한글로 바꿔줘`라고 지시했다. 기존 기술·특성 번역에 성격·도구를 추가하며 이전 CR의 도구·성격 영문 유지 조건은 이번 변경부터 대체한다. 이전 검증·QA 원문은 당시 범위의 기록으로 보존한다.
+- TASK-025 / owner 성윤우(@yoonwoo2002) / 구현 Codex / FR-17·18, DR-03·08, NFR-08 / TC-06·08·09. 기준 develop `587e521`, 기존 C: 작업 폴더 `task025-ko-moves-abilities`에서 연속 작업한다. 중앙 정책의 팀 합의나 TASK 전체 완료를 대신하지 않는다.
+- allowed_paths: `src/features/battle-tools/TASK-025.md`, `src/features/battle-tools/components/SmogonSetCard.tsx`, `src/features/battle-tools/model/localizedNames.ts`, `src/features/battle-tools/data/build-smogon-names-ko.mjs`, `src/features/battle-tools/data/smogon-names-ko.json`, 새 보충 번역 근거 `src/features/battle-tools/data/smogon-items-ko-supplement.json`, `tests/integration/battle-tools/SmogonSetCard.test.tsx`, `tests/integration/battle-tools/SmogonSetsSection.test.tsx`, `tests/e2e/battle-tools/smogon.spec.ts`. 같은 기능 소유 테스트의 성격·도구 표시, 선택 후보, 미확인 원문, 원본 불변 회귀 변경 요청을 이 카드에 기록한다.
+- restricted_paths: 다른 feature·테스트, shared/app, 공통 scripts·설정·패키지·인덱스, 중앙 정책, 기존 독립 QA 원문. D: 원래 작업 폴더와 사용자의 5175·5176 서버 및 선택은 보존한다. 새 자체·Claude QA 증거는 `.qa/task025-ko-nature-item-20261202/`에 분리한다.
+- 데이터: 기존 고정 PokéAPI 공식 커밋의 성격·도구 CSV와 실제 API 응답을 확인해 이름 표를 확장한다. 앞서 작성한 누락 48개 보충 표는 출처·검증 상태를 보존하며 API 이름에 우선하지 않는다. 공식 이름 미확인 provisional 갓스톤은 영문 원문을 유지한다. 새로운 런타임 API·백엔드·패키지는 추가하지 않는다.
+- 인수 조건: 성격과 도구의 모든 후보를 한국어로 표시한다. No Item은 도구 없음, Z크리스털은 지닌 도구와 가방 항목의 같은 검증 이름으로 연결하고 로셀열매의 빈 중복 API 항목이 유효 이름을 덮지 않는다. 미확인 값은 원문·lang=en, 한국어는 lang=ko. 세팅명, 원본 응답·정규화·캐시·쿼리 키 및 사용자의 세대·폼·포맷 직접 선택을 보존한다.
+- 검증 계획: 표시 회귀 검사, 공식 표의 출처·재생성 재현성 및 4세대 Smogon 데이터 이름 커버리지, lint/typecheck/test/build, 원래 E2E 설정과 실제 PC/320px 화면 확인, Claude 독립 QA. 사람 승인·커밋·푸시·PR·병합·배포는 별도다.
+
+### 성격·도구 한국어 표시 — 자체 검증
+
+- CR-025-KO-NATURE-ITEM 상태 SELF_TESTED, 독립 QA·사람 승인 대기. 변경은 기존 표시 함수/카드와 정적 이름 표 확장, 생성기·보충 이름 근거·같은 기능의 표시 테스트다. 세팅명과 Smogon 원본·정규화·캐시·키·선택 로직은 유지한다.
+- 고정 공식 CSV 9개의 URL·SHA-256과 보충 JSON SHA-256을 포함하고 재생성 결과가 바이트 단위로 동일하다. 성격 25개, API 한국어가 있는 도구 2,175/2,223개와 보충 47개를 연결했다. 미확인 provisional God Stone은 영문을 유지한다. 같은 영문에 서로 다른 한국어가 있는 Basement Key/Contest Costume/Nidoran Candy도 원문으로 남기며 출처 메타데이터에 충돌을 기록한다. 이 항목들은 검증한 일반 실전 세팅에 등장하지 않았다.
+- 구현 전 표시 회귀는 **3실패·2통과**, 종료 1이다. 첫 생성 시 동일 영문 Basement Key의 서로 다른 한국어와 영문 이름 없는 보충 2항목에서 실패했고, 중복 값 임의 선택을 막는 규칙과 식별자 보충으로 수정했다. 생성 미완료 상태의 관련 검사도 7실패·4통과였으며 통과로 집계하지 않는다. 수정 후 관련 2파일 **11/11**, 전체 60파일 **531/531**, lint/typecheck/build 모두 종료 0이다.
+- 최초 전체 E2E는 **83통과·2실패·1flaky**, 종료 1이었다. 원인은 자체 데이터 검사에서 Vite SSR 서버를 생성하면서 NODE_ENV가 미설정→development로 바뀌고 이후 자식 빌드에 전달된 검증 스크립트 문제다(runner-diagnosis.json). 개발용 React가 포함되어 StrictMode 초기 요청이 두 번 발생했다. 제품·테스트·설정은 완화하지 않고 검사 환경을 복구했다. 원래 Playwright 설정과 production 환경의 새 빌드로 전체 E2E를 다시 실행한 결과 **85통과·1flaky·실패 0·SKIPPED 0**, 종료 0이다. 기존 pokedex list-return.spec.ts:17의 상세 진입 직후 scrollY 검사가 최초 실패 후 retry에서 통과한 것이며 해당 영역은 수정하지 않았다. 최초 실패 로그·JSON·trace는 보존한다. 번역·캐시 공유 검사는 정상 production에서 통과하며 320px 검사는 모든 이름 후보/lang, 영문 세팅명, 직접 포맷 선택 및 가로 넘침 없음을 확인한다.
+- 실제 gen9·8·7·6 원본 스냅샷을 앱의 정규화/번역 함수로 처리해 등장하는 기술 654종·특성 189종·성격 23종·도구 251종을 모두 연결했다. 원본 SHA-256은 coverage.json에 있으며 미래 데이터의 전수 보장은 아니다. 실제 API 8건(Jolly/Impish/Timid/Modest/Adamant·Rocky Helmet/Loaded Dice/Focus Sash)도 HTTP 200 한국어 이름을 확인했다.
+- 실제 5176 한카리아스 9세대 BATTLESTADIUMSINGLES 화면에서 명랑·장난꾸러기, 속임수주사위·기합의띠·울퉁불퉁멧·구애스카프 등을 확인하고 PC/320px 캡처를 직접 시각 검토했다. 새 탭에서 포맷 선택 전 카드가 없음을 확인했으며 320px scrollWidth 305로 넘침이 없었다. 기존 사용자 서버는 유지했고 검증 탭은 PC 크기로 돌렸다.
+- 기존 500kB 청크 경고는 유지된다. 정상 production 이름 표 확장으로 main JS는 840.52kB → 921.43kB(gzip 294.00kB)다. 앞선 개발 환경 빌드 1,206.23kB를 최종 빌드로 집계하지 않는다. 실행 중 이름 조회용 네트워크·패키지·백엔드 추가는 없다. 실기기·Safari·배포 origin은 미검증이다.
+- 증거: `.qa/task025-ko-nature-item-20261202/`의 before/focused/lint/typecheck/test/build/e2e 로그, production-build/e2e 로그·JSON, 원본 CSV·API 응답, checks.json·vitest.json·e2e.json·coverage.json, 실제 PC/320px 캡처. 기존 기술·특성 Claude QA 보고서 SHA-256이 그대로임을 확인했다. 독립 QA 결과는 별도로 기록하며 TASK 전체·중앙 정책·커밋·푸시·PR·병합·배포 상태는 변경하지 않는다.
+
+### 성격·도구 한국어 표시 — Claude 독립 QA
+
+- CR-025-KO-NATURE-ITEM 상태 **QA_PASS — 변경분 독립 검증 통과, 사람 확인·커밋·PR 단계 대기**. Orca Claude 작업 QA-TASK-025-KO-NATURE-ITEM-20261202(ctx_2febc22a6cef/task_3957100c98c7)가 제품·테스트 9파일 입력 SHA-256을 시작/종료에 직접 대조하고 해당 변경분 PASS, 새 결함 없음을 보고했다. 결과 수신 후 구현자도 입력 9파일·원문 해시·실제 결과 JSON을 대조했다.
+- Claude 직접 재실행: lint/typecheck/build 종료 0, 관련 2파일 **11/11**, 전체 60파일 **531/531**, 원래 Playwright 설정의 production CI=1 E2E **86/86·SKIPPED 0·flaky 0·실패 0**, 종료 0이다. 정상 빌드 main JS 921.43kB(gzip 294.00kB), 기존 500kB 경고 유지. 자체 실행의 최초 환경 오류와 기존 스크롤 flaky 기록은 위 자체 결과에 그대로 보존한다.
+- 고정 공식 CSV 9개 직접 재조회·SHA-256, 별도 임시 디렉터리의 생성기 바이트 재현성, 실제 성격·도구 API 4건, canonical/중복/모호 이름 규칙, gen9·8·7·6 데이터의 기술654·특성189·성격23·도구251 커버리지를 독립 재현했다.
+- 새 production preview 4178에서 실제 한카리아스 9세대 BATTLESTADIUMSINGLES PC/320px을 검증하고 화면을 직접 시각 검토했다. 성격·도구와 기존 기술·특성 한국어/lang=ko, 영문 세팅명/lang=en, 포맷 직접 선택, 가로 넘침 없음·콘솔 오류 0을 확인했다. 자신의 4178 프로세스만 정리했고 사용자 5175·5176 서버는 유지했다.
+- 독립 원문: `.qa/task025-ko-nature-item-20261202/claude-qa.md`, SHA-256 `b2370c9bb40bfbb62ef857a63b02d2a6860b7e1b395d2283556d157f380bf228`. 명령별 claude-*.log, claude-vitest/e2e/coverage-recheck/browser-report.json 및 claude-garchomp-pc/320px.png를 보존한다. 기존 기술·특성 QA 원문도 변경 없다. QA 후 이 카드의 결과 기록만 추가했으며 제품·테스트 8파일은 입력과 동일하다.
+- 범위 한계: 보충표의 reference/naming-rule/translation 41건은 기존 참고 출처·명명 규칙을 활용하며 공식 게임 내 텍스트의 전수 1차 검증을 뜻하지 않는다. provisional God Stone은 영문 유지. 실기기·Safari·스크린리더·배포 origin·미래 데이터는 미검증이다. 이번 PASS는 한국어 표시 변경분이며 전체 TASK-025 상태·중앙 정책·사람 승인·커밋·푸시·PR·병합·배포를 완료 처리하지 않는다.
+- QA 원문 §8에 인용된 중앙 문서의 #57·#59 미병합 표기는 과거 기록이다. 이번 결과 수신 후 GitHub에서 #57 MERGED(55c09d4, 2026-12-02 05:39 UTC), #59 MERGED(587e521, 07:32 UTC)를 다시 확인했다. 현재 기준 HEAD는 #59 병합 커밋이며 #57도 조상이다. 원문을 고치지 않고 이 최신 사실을 덧붙이며 전체 인수 상태와 구분한다.
+
+## CR-025-KO-MOVE-ABILITY — 실전 기술·특성 한국어 표시 (2026-12-02)
+
+- 사용자 승인: `그건 사용자가 선택하게하고 기술 .도구 .특성을 api 에 한국어로 있는지 확인해주` 이후 실제 API 조사·현재 화면 확인을 거쳐 `기술 특성만 한국어로 바꿔줘`. 포맷은 직접 선택을 유지하고 실전 카드의 기술·특성 이름만 한국어로 표시한다. 도구·성격·세팅명은 기존 표기를 유지한다.
+- TASK-025 / owner 성윤우(@yoonwoo2002) / 구현 Codex / FR-17·18, DR-03·08, NFR-08 / TC-06·08·09. 기준 develop `587e521`, 별도 C: 작업 폴더 `task025-ko-moves-abilities`. 승인된 사용자 표시 선택을 기록하며 중앙 SRS·ADR의 팀 합의를 대신하지 않는다.
+- allowed_paths: `src/features/battle-tools/components/SmogonSetCard.tsx`, `src/features/battle-tools/model/localizedNames.ts`, `src/features/battle-tools/data/{build-smogon-names-ko.mjs,smogon-names-ko.json}`, `tests/integration/battle-tools/SmogonSetCard.test.tsx`, `tests/integration/battle-tools/SmogonSetsSection.test.tsx`, `tests/e2e/battle-tools/smogon.spec.ts`, 이 작업 카드. 테스트 변경 요청은 같은 카드 안에 한정한 한국어 표시·영문 유지·원본 캐시 불변·수동 포맷 선택 회귀다.
+- restricted_paths: 다른 feature 및 해당 테스트, shared/app, 공통 scripts·설정·패키지·인덱스, 중앙 정책 문서와 기존 QA 원문. 기존 화면·다른 작업 폴더·PR #62 원문을 보존한다.
+- 데이터 근거: PokéAPI 공식 커밋 `de6760be38b60a3024f1d9054330ff265f0dc619`의 기술·특성 이름 CSV 및 실제 상세 응답을 조사했다. 기술 938개·본편 특성 314개에 한국어 이름이 있다. 기존 승인 PokéAPI의 공식 원본을 빌드 시 정적 표로 생성하며 새로운 런타임 API·백엔드·의존성은 추가하지 않는다.
+- 인수 조건: 기술·특성 후보를 모두 한국어 이름으로 표시하고, 잠재파워 타입은 기존 공통 타입 라벨을 병기한다. 검증되지 않은 이름은 원문을 유지한다. Smogon 원본 응답·정규화 모델·쿼리 키·캐시·세대/폼/포맷 선택은 유지하며 도구·성격·세팅명은 번역하지 않는다. 표시 언어 `lang`을 맞추고 PC/320px을 확인한다.
+- 검증 계획: 현재 영문 표시를 회귀 검사로 재현한 뒤 관련·전체 테스트, lint/typecheck/build, 기존 Smogon/다중 세대 E2E와 실데이터 PC/모바일 화면, Claude 독립 QA. 사람 승인 및 커밋·푸시·새 PR 제출·병합·배포는 이번 구현 지시에서 완료로 간주하지 않는다.
+
+
+### 기술·특성 한국어 표시 — 자체 검증
+
+- 제품 변경은 `SmogonSetCard.tsx`의 표시값과 새 순수 표시 함수·정적 이름 표·재생성 스크립트다. 원본 세팅 및 정규화·쿼리·캐시는 영어 데이터 그대로 유지한다. 표시된 기술·특성에는 `lang="ko"`, 미확인 원문 및 도구·성격·세팅명에는 기존 `lang="en"`을 적용한다.
+- 정적 표는 공식 PokéAPI 원본 기술 938개·본편 특성 314개의 이름/식별자에서 생성했고 CSV 5개의 URL·커밋·SHA-256을 포함한다. 재생성은 바이트 단위 동일함을 확인했다. JSON 약 45.8kB, 빌드 JS 840.52kB(기존 802.98kB 대비 증가), 기존 500kB 청크 경고가 있다. 새 런타임 요청이나 패키지는 없다.
+- 수정 전 새 회귀 검사: **2개 실패·1개 통과**, 종료 1로 현재 영문 표시를 재현했다. 수정 후 관련 2파일 **9/9**, 전체 **60파일 529/529**, lint/typecheck/build 모두 종료 0이다.
+- 원래 Playwright 설정의 `CI=1 npm.cmd run test:e2e -- --workers=2 --reporter=list,json --output=test-results/task025-ko-20261202` → 종료 0, **86/86 통과·SKIPPED 0·flaky 0**. 신규 320px 검사는 기술·특성 한국어/도구·성격 영문/직접 포맷 선택과 가로 넘침을 확인했다.
+- 앞서 실제로 받은 gen9·8·7·6 스냅샷을 앱 정규화 함수와 표시 함수에 통과시켜 기술 표기 654개(타입별 잠재파워 13개 포함)·특성 189개 모두 한국어 이름에 연결됨을 확인했다. 당시 원본 전체 종·일반 포맷 기준이며 미래 데이터의 전수 보장을 뜻하지 않는다.
+- 실제 API를 사용하는 새 Orca 화면 `http://127.0.0.1:5176/pokefile/#/pokemon/445`에서 사용자가 선택한 9세대 BATTLESTADIUMSINGLES의 까칠한피부·지진·칼춤 등과 영문 도구·성격을 확인하고 화면을 직접 시각 검토했다. 기존 5175 화면·다른 작업 폴더는 보존했다.
+- 증거: `.qa/task025-ko-20261202/`의 before/focused/lint/typecheck/test/build/e2e 로그, vitest.json, e2e.json, coverage.json, checks.json, real-garchomp-ko.png. JSON은 Playwright가 정리하는 test-results 밖에 보존한다. `git diff --check` 통과. 독립 QA·사람 승인은 남으며 전체 TASK 상태·중앙 정책·커밋·푸시·PR은 변경하지 않았다.
+
+### 기술·특성 한국어 표시 — Claude 독립 QA
+
+- Orca Claude 독립 작업 `QA-TASK-025-KO-MOVE-ABILITY-20261202`의 판정은 **CR-025-KO-MOVE-ABILITY 변경분 PASS**다. 입력 매니페스트의 8개 파일 SHA-256을 모두 직접 재계산해 일치를 확인하고 허용 경로·원본 캐시/데이터 보존·번역 범위를 검토했다.
+- Claude 직접 실행: lint/typecheck/build 종료 0, 관련 2파일 **9/9**, 전체 60파일 **529/529**, 원래 설정의 `CI=1` 전체 E2E **86/86·SKIPPED 0·flaky 0** 통과. 고정 PokéAPI 원본 재조회·이름 표 재생성의 바이트 동일성과 실제 `지진`·`까칠한피부` API 응답도 독립 확인했다.
+- 새 빌드의 별도 preview 4177에서 실제 한카리아스 1280px·320px을 직접 검증하고 화면을 시각 검토했다. 포맷 선택 전 카드 0개, 선택 후 기술·특성 한국어/도구·성격·세팅명 영문, 올바른 `lang`, 가로 넘침·콘솔 오류 0을 확인했다. 사용자의 5175·5176 서버는 유지했다.
+- 독립 원문: `.qa/task025-ko-20261202/claude-qa.md`, SHA-256 `3942fad412a05fffa5dde47fba977c93ce86e150e1c245360a1dcd3374473da0`. 명령별 `claude-*.log`, `claude-vitest.json`, `test-results/task025-ko-qa/`의 실제 브라우저 증거를 보존한다. 보고서 원문을 변경하지 않고 이 결과 기록만 추가했으며 제품·테스트 7개 파일은 독립 QA 이후 동일하다.
+- 새 결함·수정 요청 없음. 빌드 840.52kB 청크 경고는 고지대로 유지한다. 실기기·Safari·스크린리더·배포 origin 및 모든 원본 항목의 UI 전수 노출은 미검증이다. 이번 PASS는 표시 변경분에 한정하며 TASK-025 전체 인수·정식 정책 확정·사람 승인·커밋·푸시·PR·병합·배포를 완료로 처리하지 않는다.
+
 ## PR #59 충돌 해결 — 2026-12-02
 
 - 사용자 승인: `pr 57 병합 하고 pr 59 병합 할려니까 충돌 나 pr 59 충돌 안나게 변경해줘`. 기존 PR #59 갱신을 위한 develop 통합·충돌 해결·검증·커밋·푸시 범위다. PR 병합·배포는 포함하지 않는다.

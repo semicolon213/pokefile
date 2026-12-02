@@ -1,0 +1,408 @@
+{
+  "checkedDate": "2026-12-02",
+  "sourceCommit": "de6760be38b60a3024f1d9054330ff265f0dc619",
+  "scope": "Supplementary Korean display names for API item records without Korean names. API translations take priority. Provisional names are retained for traceability and excluded from generated runtime names.",
+  "statusPolicy": {
+    "reference": "Existing Korean usage in linked secondary reference; not an official-game-text certification.",
+    "api-alias": "Korean name exists in another API record for the same item.",
+    "api-alias-and-reference": "Legacy English label connected by reference to a modern API name.",
+    "naming-rule": "Label composed from a verified Korean naming pattern.",
+    "translation": "Straightforward Korean transliteration.",
+    "provisional": "Proposed label with official Korean name unverified."
+  },
+  "entries": [
+    {
+      "id": 114,
+      "identifier": "grass-mail",
+      "nameEn": "Grass Mail",
+      "nameKo": "잔디메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 115,
+      "identifier": "flame-mail",
+      "nameEn": "Flame Mail",
+      "nameKo": "플레임메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 116,
+      "identifier": "bubble-mail",
+      "nameEn": "Bubble Mail",
+      "nameKo": "블루메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 117,
+      "identifier": "bloom-mail",
+      "nameEn": "Bloom Mail",
+      "nameKo": "블룸메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 118,
+      "identifier": "tunnel-mail",
+      "nameEn": "Tunnel Mail",
+      "nameKo": "터널메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 119,
+      "identifier": "steel-mail",
+      "nameEn": "Steel Mail",
+      "nameKo": "스틸메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 120,
+      "identifier": "heart-mail",
+      "nameEn": "Heart Mail",
+      "nameKo": "러브러브메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 121,
+      "identifier": "snow-mail",
+      "nameEn": "Snow Mail",
+      "nameKo": "블리자드메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 122,
+      "identifier": "space-mail",
+      "nameEn": "Space Mail",
+      "nameKo": "스페이스메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 123,
+      "identifier": "air-mail",
+      "nameEn": "Air Mail",
+      "nameKo": "에어메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 124,
+      "identifier": "mosaic-mail",
+      "nameEn": "Mosaic Mail",
+      "nameKo": "모자이크메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages"
+    },
+    {
+      "id": 125,
+      "identifier": "brick-mail",
+      "nameEn": "Brick Mail",
+      "nameKo": "브릭메일",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Brick_Mail"
+    },
+    {
+      "id": 404,
+      "identifier": "hm08",
+      "nameEn": "HM08",
+      "nameKo": "비전머신08",
+      "status": "naming-rule",
+      "sourceUrl": "https://github.com/PokeAPI/pokeapi/blob/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv/item_names.csv",
+      "note": "Uses the verified Korean HM01–HM07 naming pattern with number 08; not the Korean field of item404 itself."
+    },
+    {
+      "id": 515,
+      "identifier": "orange-mail",
+      "nameEn": "Orange Mail",
+      "nameKo": "오렌지메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 516,
+      "identifier": "harbor-mail",
+      "nameEn": "Harbor Mail",
+      "nameKo": "항구메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 517,
+      "identifier": "glitter-mail",
+      "nameEn": "Glitter Mail",
+      "nameKo": "반짝반짝메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 518,
+      "identifier": "mech-mail",
+      "nameEn": "Mech Mail",
+      "nameKo": "메카니컬메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 519,
+      "identifier": "wood-mail",
+      "nameEn": "Wood Mail",
+      "nameKo": "나무메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 520,
+      "identifier": "wave-mail",
+      "nameEn": "Wave Mail",
+      "nameKo": "파도메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 521,
+      "identifier": "bead-mail",
+      "nameEn": "Bead Mail",
+      "nameKo": "보배메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 522,
+      "identifier": "shadow-mail",
+      "nameEn": "Shadow Mail",
+      "nameKo": "그림자메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 523,
+      "identifier": "tropic-mail",
+      "nameEn": "Tropic Mail",
+      "nameKo": "열대메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 524,
+      "identifier": "dream-mail",
+      "nameEn": "Dream Mail",
+      "nameKo": "꿈의메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 525,
+      "identifier": "fab-mail",
+      "nameEn": "Fab Mail",
+      "nameKo": "미라클메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 526,
+      "identifier": "retro-mail",
+      "nameEn": "Retro Mail",
+      "nameKo": "복고풍메일",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EB%A9%94%EC%9D%BC"
+    },
+    {
+      "id": 530,
+      "identifier": "devon-goods",
+      "nameEn": "Devon Goods",
+      "nameKo": "데봉화물",
+      "status": "api-alias-and-reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80",
+      "canonicalApiId": 770
+    },
+    {
+      "id": 532,
+      "identifier": "pokeblock-case",
+      "nameEn": "Pokéblock Case",
+      "nameKo": "포켓몬스넥케이스",
+      "status": "reference",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9block_Case",
+      "note": "Secondary references also use 포록케이스; this draft chooses the multilingual-reference spelling 포켓몬스넥케이스."
+    },
+    {
+      "id": 538,
+      "identifier": "rm-1-key",
+      "nameEn": "Rm. 1 Key",
+      "nameKo": "1호실열쇠",
+      "status": "api-alias-and-reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80",
+      "canonicalApiId": 773
+    },
+    {
+      "id": 539,
+      "identifier": "rm-2-key",
+      "nameEn": "Rm. 2 Key",
+      "nameKo": "2호실열쇠",
+      "status": "api-alias-and-reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80",
+      "canonicalApiId": 774
+    },
+    {
+      "id": 540,
+      "identifier": "rm-4-key",
+      "nameEn": "Rm. 4 Key",
+      "nameKo": "4호실열쇠",
+      "status": "api-alias-and-reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80",
+      "canonicalApiId": 775
+    },
+    {
+      "id": 541,
+      "identifier": "rm-6-key",
+      "nameEn": "Rm. 6 Key",
+      "nameKo": "6호실열쇠",
+      "status": "api-alias-and-reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80",
+      "canonicalApiId": 776
+    },
+    {
+      "id": 543,
+      "identifier": "oaks-parcel",
+      "nameEn": "Oak’s Parcel",
+      "nameKo": "전해줄물건",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 545,
+      "identifier": "bike-voucher",
+      "nameEn": "Bike Voucher",
+      "nameKo": "교환권",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 549,
+      "identifier": "fame-checker",
+      "nameEn": "Fame Checker",
+      "nameKo": "보이스체커",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 551,
+      "identifier": "berry-pouch",
+      "nameEn": "Berry Pouch",
+      "nameKo": "열매주머니",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 552,
+      "identifier": "teachy-tv",
+      "nameEn": "Teachy TV",
+      "nameKo": "가르침TV",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 553,
+      "identifier": "tri-pass",
+      "nameEn": "Tri-Pass",
+      "nameKo": "트라이패스",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 554,
+      "identifier": "rainbow-pass",
+      "nameEn": "Rainbow Pass",
+      "nameKo": "레인보우패스",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 556,
+      "identifier": "mysticticket",
+      "nameEn": "MysticTicket",
+      "nameKo": "신비의티켓",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 557,
+      "identifier": "auroraticket",
+      "nameEn": "AuroraTicket",
+      "nameKo": "오로라티켓",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 558,
+      "identifier": "powder-jar",
+      "nameEn": "Powder Jar",
+      "nameKo": "가루상자",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 559,
+      "identifier": "ruby",
+      "nameEn": "Ruby",
+      "nameKo": "루비",
+      "status": "translation",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 560,
+      "identifier": "sapphire",
+      "nameEn": "Sapphire",
+      "nameKo": "사파이어",
+      "status": "translation",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 561,
+      "identifier": "magma-emblem",
+      "nameEn": "Magma Emblem",
+      "nameKo": "마그마의증표",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 562,
+      "identifier": "old-sea-map",
+      "nameEn": "Old Sea Map",
+      "nameKo": "오래된해도",
+      "status": "reference",
+      "sourceUrl": "https://pokemon.fandom.com/ko/wiki/%EC%A4%91%EC%9A%94%ED%95%9C_%EB%8F%84%EA%B5%AC/3%EC%84%B8%EB%8C%80"
+    },
+    {
+      "id": 663,
+      "identifier": "god-stone",
+      "nameEn": "god stone",
+      "nameKo": "갓스톤",
+      "status": "provisional",
+      "sourceUrl": "https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages",
+      "note": "Proposed transliteration only; an official Korean name has not been verified. Not silently approved for production."
+    },
+    {
+      "id": 2278,
+      "identifier": "hopo-berry",
+      "nameEn": null,
+      "nameKo": "포흐열매",
+      "status": "reference",
+      "sourceUrl": "https://pokemondb.net/item/hopo-berry"
+    },
+    {
+      "id": 2279,
+      "identifier": "roseli-berry",
+      "nameEn": null,
+      "nameKo": "로셀열매",
+      "status": "api-alias",
+      "sourceUrl": "https://github.com/PokeAPI/pokeapi/blob/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv/item_names.csv",
+      "canonicalApiId": 723
+    }
+  ]
+}
