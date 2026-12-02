@@ -1,0 +1,5 @@
+
+> pokefile@0.0.0 lint
+> oxlint && node scripts/check-boundaries.mjs
+
+모듈 경계 검사 통과
