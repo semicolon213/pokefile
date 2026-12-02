@@ -1,0 +1,5 @@
+
+> pokefile@0.0.0 test:e2e
+> playwright test --workers=4
+
+Error: http://localhost:4173/pokefile/ is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
