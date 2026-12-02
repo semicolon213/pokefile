@@ -1,0 +1,417 @@
+{
+  "sha": "0cc50a3f46c3cf35c614320ea9bb62504f074257",
+  "at": "2026-12-01T11:09:55.824Z",
+  "results": [
+    {
+      "name": "D-015-01-R1-source-and-model-boundary",
+      "status": "PASS",
+      "showdownBlock": "watershuriken: {\n\t\tinherit: true,\n\t\tcategory: \"Physical\",\n\t}",
+      "liveLatestClass": "special",
+      "rows": [
+        {
+          "game": "x-y",
+          "name": "water-shuriken",
+          "label": "물수리검",
+          "type": "water",
+          "damageClass": "physical",
+          "power": 15,
+          "accuracy": 100,
+          "pp": 20,
+          "level": 1
+        },
+        {
+          "game": "omega-ruby-alpha-sapphire",
+          "name": "water-shuriken",
+          "label": "물수리검",
+          "type": "water",
+          "damageClass": "physical",
+          "power": 15,
+          "accuracy": 100,
+          "pp": 20,
+          "level": 1
+        },
+        {
+          "game": "sun-moon",
+          "name": "water-shuriken",
+          "label": "물수리검",
+          "type": "water",
+          "damageClass": "special",
+          "power": 15,
+          "accuracy": 100,
+          "pp": 20,
+          "level": 1
+        },
+        {
+          "game": "ultra-sun-ultra-moon",
+          "name": "water-shuriken",
+          "label": "물수리검",
+          "type": "water",
+          "damageClass": "special",
+          "power": 15,
+          "accuracy": 100,
+          "pp": 20,
+          "level": 1
+        },
+        {
+          "game": "scarlet-violet",
+          "name": "water-shuriken",
+          "label": "물수리검",
+          "type": "water",
+          "damageClass": "special",
+          "power": 15,
+          "accuracy": 100,
+          "pp": 20,
+          "level": 1
+        }
+      ],
+      "storedPast": [
+        [
+          "sun-moon",
+          null,
+          null,
+          null,
+          null,
+          "physical"
+        ]
+      ]
+    },
+    {
+      "name": "D-015-01-original-cases-and-live-past-values",
+      "status": "PASS",
+      "findings": [
+        {
+          "name": "flamethrower",
+          "current": [
+            "fire",
+            "special",
+            90,
+            100,
+            15
+          ],
+          "past": [
+            [
+              "x-y",
+              null,
+              95,
+              null,
+              null
+            ]
+          ],
+          "red": {
+            "name": "flamethrower",
+            "label": "화염방사",
+            "type": "fire",
+            "damageClass": "special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 15,
+            "level": 1
+          },
+          "xy": {
+            "name": "flamethrower",
+            "label": "화염방사",
+            "type": "fire",
+            "damageClass": "special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 15,
+            "level": 1
+          }
+        },
+        {
+          "name": "hydro-pump",
+          "current": [
+            "water",
+            "special",
+            110,
+            80,
+            5
+          ],
+          "past": [
+            [
+              "x-y",
+              null,
+              120,
+              null,
+              null
+            ]
+          ],
+          "red": {
+            "name": "hydro-pump",
+            "label": "하이드로펌프",
+            "type": "water",
+            "damageClass": "special",
+            "power": 120,
+            "accuracy": 80,
+            "pp": 5,
+            "level": 1
+          },
+          "xy": {
+            "name": "hydro-pump",
+            "label": "하이드로펌프",
+            "type": "water",
+            "damageClass": "special",
+            "power": 110,
+            "accuracy": 80,
+            "pp": 5,
+            "level": 1
+          }
+        },
+        {
+          "name": "thunder-punch",
+          "current": [
+            "electric",
+            "physical",
+            75,
+            100,
+            15
+          ],
+          "past": [],
+          "red": {
+            "name": "thunder-punch",
+            "label": "번개펀치",
+            "type": "electric",
+            "damageClass": "special",
+            "power": 75,
+            "accuracy": 100,
+            "pp": 15,
+            "level": 1
+          },
+          "xy": {
+            "name": "thunder-punch",
+            "label": "번개펀치",
+            "type": "electric",
+            "damageClass": "physical",
+            "power": 75,
+            "accuracy": 100,
+            "pp": 15,
+            "level": 1
+          }
+        },
+        {
+          "name": "bite",
+          "current": [
+            "dark",
+            "physical",
+            60,
+            100,
+            25
+          ],
+          "past": [
+            [
+              "gold-silver",
+              "normal",
+              null,
+              null,
+              null
+            ]
+          ],
+          "red": {
+            "name": "bite",
+            "label": "물기",
+            "type": "normal",
+            "damageClass": "physical",
+            "power": 60,
+            "accuracy": 100,
+            "pp": 25,
+            "level": 1
+          },
+          "xy": {
+            "name": "bite",
+            "label": "물기",
+            "type": "dark",
+            "damageClass": "physical",
+            "power": 60,
+            "accuracy": 100,
+            "pp": 25,
+            "level": 1
+          }
+        },
+        {
+          "name": "curse",
+          "current": [
+            "ghost",
+            "status",
+            null,
+            null,
+            10
+          ],
+          "past": [
+            [
+              "black-white",
+              "unknown",
+              null,
+              null,
+              null
+            ]
+          ],
+          "red": {
+            "name": "curse",
+            "label": "저주",
+            "type": "unknown",
+            "damageClass": "status",
+            "power": null,
+            "accuracy": null,
+            "pp": 10,
+            "level": 1
+          },
+          "xy": {
+            "name": "curse",
+            "label": "저주",
+            "type": "ghost",
+            "damageClass": "status",
+            "power": null,
+            "accuracy": null,
+            "pp": 10,
+            "level": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "D-015-01-R1-real-ui-generation-switch",
+      "status": "PASS",
+      "source": "real API learnset",
+      "rows": [
+        {
+          "game": "x-y",
+          "rows": [
+            "Lv.36물수리검물물리1510020",
+            "Lv.75물수리검물물리1510020"
+          ]
+        },
+        {
+          "game": "omega-ruby-alpha-sapphire",
+          "rows": [
+            "Lv.36물수리검물물리1510020",
+            "Lv.75물수리검물물리1510020"
+          ]
+        },
+        {
+          "game": "sun-moon",
+          "rows": [
+            "진화물수리검물특수1510020",
+            "Lv.1물수리검물특수1510020"
+          ]
+        },
+        {
+          "game": "scarlet-violet",
+          "rows": [
+            "진화물수리검물특수1510020"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D-015-02-R1-real-ui-red-shield-red",
+      "status": "PASS",
+      "steps": [
+        {
+          "header": "shield",
+          "table": "sword-shield",
+          "notice": "내 게임 실드 기준입니다.",
+          "url": "http://127.0.0.1:4192/pokefile/#/pokemon/6?game=shield"
+        },
+        {
+          "header": "red",
+          "table": "red-blue",
+          "notice": "내 게임 레드 기준입니다.",
+          "url": "http://127.0.0.1:4192/pokefile/#/pokemon/6?game=red"
+        },
+        {
+          "header": "shield",
+          "table": "sword-shield",
+          "notice": "내 게임 실드 기준입니다.",
+          "url": "http://127.0.0.1:4192/pokefile/#/pokemon/6?game=shield"
+        },
+        {
+          "header": "red",
+          "table": "red-blue",
+          "notice": "내 게임 레드 기준입니다.",
+          "url": "http://127.0.0.1:4192/pokefile/#/pokemon/6?game=red"
+        }
+      ],
+      "reload": "red-blue",
+      "storage": "red"
+    },
+    {
+      "name": "D-015-02-R1-clear-reselect-and-same-group",
+      "status": "PASS",
+      "noGameDefault": "legends-za",
+      "afterReselect": "red-blue",
+      "afterSameGroupSwitch": "red-blue"
+    },
+    {
+      "name": "D-015-01-real-ui-flamethrower-original",
+      "status": "PASS",
+      "row": "Lv.46\t화염방사\t불꽃\t특수\t95\t100\t15"
+    },
+    {
+      "name": "mobile-320-light",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 320,
+        "document": 320,
+        "theme": "light",
+        "table": {
+          "client": 254,
+          "scroll": 383,
+          "overflow": "auto"
+        }
+      },
+      "row": "Lv.36\t물수리검\t물\t물리\t15\t100\t20"
+    },
+    {
+      "name": "mobile-320-dark",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 320,
+        "document": 320,
+        "theme": "dark",
+        "table": {
+          "client": 254,
+          "scroll": 383,
+          "overflow": "auto"
+        }
+      },
+      "row": "Lv.36\t물수리검\t물\t물리\t15\t100\t20"
+    },
+    {
+      "name": "mobile-390-light",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 390,
+        "document": 390,
+        "theme": "light",
+        "table": {
+          "client": 324,
+          "scroll": 383,
+          "overflow": "auto"
+        }
+      },
+      "row": "Lv.36\t물수리검\t물\t물리\t15\t100\t20"
+    },
+    {
+      "name": "mobile-390-dark",
+      "status": "PASS",
+      "metrics": {
+        "viewport": 390,
+        "document": 390,
+        "theme": "dark",
+        "table": {
+          "client": 324,
+          "scroll": 383,
+          "overflow": "auto"
+        }
+      },
+      "row": "Lv.36\t물수리검\t물\t물리\t15\t100\t20"
+    },
+    {
+      "name": "D-015-03-document-regression",
+      "status": "PASS",
+      "oq18": "| OQ-18 | **출현 장소 한국어 이름 없음**: 1~5세대 지역 location은 en/fr/de만 제공한다(칼로스 지역은 ko 있음). 영문 표시를 허용할지, 자체 번역표를 만들지 | 상세 담당 + 전원 | OPEN |",
+      "oq23": "| OQ-23 | 기술 표(FR-27) 범위: 레벨업·기술머신 외에 교배 기술·기술 가르침을 포함할지, 기술 상세(위력·명중·분류)를 표시할지 | 상세 담당 + 전원 | **제안 적용, 팀 확인 대기** → ADR-020 (2026-11-25 담당자 제안: 게임별 이전 위력·명중·PP·타입과 3세대까지의 타입별 물리·특수 반영, 레벨업·폼 변경·기술머신·기술 가르침 포함, 교배 기술 제외, 타입·분류·위력·명중·PP 표시, 정적 기술 데이터는 상세 feature 안 A안) |"
+    }
+  ],
+  "failures": []
+}
