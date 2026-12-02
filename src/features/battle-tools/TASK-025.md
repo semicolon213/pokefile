@@ -1,5 +1,61 @@
 # TASK-025 — 실전 세팅 세대 탭·폼 매핑
 
+## PR #59 충돌 해결 — 2026-12-02
+
+- 사용자 승인: `pr 57 병합 하고 pr 59 병합 할려니까 충돌 나 pr 59 충돌 안나게 변경해줘`. 기존 PR #59 갱신을 위한 develop 통합·충돌 해결·검증·커밋·푸시 범위다. PR 병합·배포는 포함하지 않는다.
+- TASK-025 / owner 성윤우 / 구현 Codex / FR-17·18, DR-08 / TC-06·09. 기준은 PR #59 `1832be2`와 develop `0b4c2a3`이며 #57의 병합 커밋 `55c09d4`를 포함한다.
+- 직접 수정 허용 경로는 이 작업 카드뿐이다. 충돌한 다중 세대 설정 기록과 D-05 inheritance 제외 기록을 모두 보존한다. 양쪽 제품·테스트 및 develop의 정책·QA 문서는 원문 그대로 통합한다.
+- 인수 조건: 미해결 충돌·충돌 표시가 없고, develop 대비 PR 변경은 기존 4개 파일에 한정한다. #59의 설정·회귀 테스트와 #57의 inheritance 제외를 보존하고 lint/typecheck/test/build 및 관련 E2E와 Claude 독립 QA를 확인한다.
+
+### 충돌 해결본 검증·Claude 독립 QA
+
+- `npm.cmd ci --no-audit --no-fund` 종료 0. 기존 lockfile 기준으로 C:의 별도 작업 폴더에 설치했으며 패키지·lockfile 변경은 없다.
+- 자체 검증: `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`(JSON reporter 포함), `npm.cmd run build` 모두 종료 0. 전체 단위·통합 **59파일 526/526 통과**. 원래 Playwright 설정의 `CI=1 npm.cmd run test:e2e -- tests/e2e/battle-tools/smogon.spec.ts tests/e2e/battle-tools/smogon-generations.spec.ts --workers=1 --reporter=list,json`도 종료 0, **7/7 통과·SKIPPED 0·flaky 0**다.
+- 파일 보존 검사 및 `git diff --cached --check` 종료 0. develop 대비 변경은 기존 4개 파일이며 설정 2개·세대 회귀 테스트는 원래 #59와 blob이 같다. #57의 `smogon.ts`·`forms.test.ts`와 나머지 파일은 develop과 같다. 양쪽 작업 기록과 공통 이력 원문을 보존했다.
+- Claude 독립 작업 `QA-TASK-025-PR59-CONFLICT-20261202` 판정: **이번 충돌 해결 통합 변경분 PASS**. 별도 Claude가 diff·제품/테스트 blob·양쪽 기록 보존을 직접 대조하고 lint/typecheck/build, 관련 **16파일 182/182**, 같은 원래 설정의 Smogon E2E **7/7**을 각각 독립 재실행해 종료 0을 확인했다.
+- 로컬 증거: `test-results/pr59-conflict-20261202/`의 integrity.json, checks.json, vitest.json, e2e.json 및 명령별 로그. 독립 보고서 `claude-qa.md` SHA-256: `9d27f7a71eb4cd736718552b76106b5856bc5430b3c46fe1a885b88e643d50e9`. QA 원문은 유지하고 이 결과 기록만 추가했으며 QA 이후 제품·테스트 변경은 없다.
+- 기존 jsdom scrollTo 안내·약 803kB 빌드 청크 경고가 있다. 이번에는 전체 E2E 85개·실제 API·수동 UI·배포 origin을 재검증하지 않았다. 앞선 원본 설정 변경의 검증 이력과 이번 관련 E2E 7개 결과를 구분하며, TASK-025 전체 인수·C-01 F-01·사람 승인을 PASS로 바꾸지 않는다.
+
+## CR-025-SMOGON-SCOPE 적용 — 2026-12-01
+
+- 사용자 승인: 남은 작업으로 공통 설정의 9·8·7·6세대 승인·적용을 설명한 뒤 `task025 다중세대 진행해줘`라는 지시를 받았다. 기존 CR-025-SMOGON-SCOPE 두 파일 변경의 실행 승인으로 기록한다. 커밋·푸시·PR 생성·병합·배포 승인은 포함하지 않는다.
+- TASK-025 / CR-025-SMOGON-SCOPE, 구현 Codex. 실전 세팅 owner 성윤우, 공통 설정 owner 김형균을 유지한다. 요구사항 FR-17·18, DR-03·08, NFR-02·04·07·08 / 테스트 TC-06·08·09.
+- 기준: develop `91a5164`, 작업 브랜치 `feat/TASK-025-enable-generations`. 추적 파일은 clean이며 기존 로컬 수정과 충돌 원본은 별도 stash·백업에 보관돼 있다. 그 변경을 다시 적용하지 않는다.
+- allowed_paths: `src/shared/config/scope.json`, `src/shared/config/scope.ts`, `tests/unit/battle-tools/generations.test.ts`, 이 작업 카드. restricted_paths: 다른 공통 파일, 상세·비교·목록·즐겨찾기 feature, 검색 인덱스·생성기, 패키지·lockfile·빌드/CI 설정, SRS·DESIGN·OWNERSHIP·TEST_PLAN 및 기존 독립 QA 원문.
+- 테스트 변경 요청: 기존 세대 단위 테스트는 mock 설정만 검사하므로, 실제 공통 설정을 읽었을 때 9·8·7·6세대가 활성화되는 회귀 검사를 같은 파일에 추가한다. 기존 다중 세대 E2E 3건은 설정 변경으로 skip 조건이 해제되는지 원래 설정 그대로 실행한다.
+- 인수 조건: `smogon.generations`의 단일 원본은 JSON이며 값은 `[9, 8, 7, 6]`이다. `generation: 6`과 `SMOGON_FORMAT_GEN`의 기존 단일 세대 계약을 유지한다. 실제 앱에서 데이터가 있는 최신 세대를 기본으로 선택하고, 메가는 7·6세대로 제한한다. 부분 실패·재시도 후 사용자 선택·세대 캐시 공유·320px 키보드 이동을 유지한다.
+- 검증 계획: 새 회귀 검사의 수정 전 실패 확인, 관련·전체 단위/통합 검사, lint/typecheck/build, 실제 공통 설정의 E2E 3건 및 기존 회귀 검사. 실제 API 데이터·PC/320px 화면 확인 결과는 fixture 검사와 분리한다. 독립 QA·기능 오너 사람 승인 및 정식 TASK 상태 갱신은 별도 조건으로 남긴다.
+
+### 다중 세대 설정 적용·자체 검증 결과
+
+- 제품 변경은 공통 설정 2개 파일이다. JSON에 `generations: [9, 8, 7, 6]`을 추가하고 `Scope.smogon`에 읽기 전용 세대 배열 타입을 선언했다. `generation: 6`, `SMOGON_FORMAT_GEN`, 기존 단일 세대 API는 유지했다. 이미 구현된 세대 탭·선택·메가 제한·캐시·부분 실패 로직을 실제 설정으로 활성화했다.
+- 추적 변경은 위 제품 2개, 실제 설정 회귀 테스트 1개, 이 작업 기록의 총 4개다. 포켓몬 범위·검색 인덱스·기술 표·비교·inheritance 필터는 변경하지 않았다.
+
+| 명령·검증 | 결과 |
+|---|---|
+| 설정 변경 전 `npm.cmd test -- tests/unit/battle-tools/generations.test.ts` | 종료 1, **1개 실패·3개 통과**. 실제 세대가 `[6]`인 문제를 새 회귀 검사로 재현 |
+| 설정 변경 후 `npm.cmd test -- tests/unit/shared/scope.test.ts tests/unit/battle-tools tests/integration/battle-tools` | 종료 0, **16파일·182/182 통과** |
+| `npm.cmd run lint` | 최종 종료 0, 모듈 경계 통과. 기존 StatFilter 및 다른 작업 사본·QA 유틸 경고가 남음 |
+| `npm.cmd run typecheck` | 종료 0 |
+| `npm.cmd test -- --reporter=default --reporter=json --outputFile=.qa/task025-enable-generations-20261201/vitest.json` | 종료 0, **59파일·526/526 통과** |
+| `npm.cmd run build` | 종료 0, 기존 JS 802.55kB 청크 크기 경고 |
+| 실제 공통 설정에서 `CI=1 npm.cmd run test:e2e -- --workers=2 --reporter=list,json` (로그·결과 경로 지정) | 네트워크 허용 환경 종료 0, **85개 통과·0개 SKIPPED·0개 재시도**. 기존에 건너뛰던 다중 세대 3건의 최신 기본 선택·전환·메가 제한·캐시 공유·부분 실패 복구·320px 키보드 검사 포함 |
+| `node tests/integration/battle-tools/verify-live-smogon.mjs` | 네트워크 허용 환경 종료 0. 실제 4세대 파일 HTTP 200·CORS `*`, 대표 폼 매핑 15건·361폼 × 4세대 조회·캐시 불변 확인 |
+| `node .qa/task025-enable-generations-20261201/verify-browser.mjs` | 종료 0. 실제 API·원래 공통 설정·이번 빌드로 1280/320px × 기본/메가X **4경로 통과**. 기본 9·8·7·6 및 9세대 선택, 메가 7·6 및 7세대 선택, 세대 파일 각 1회 요청, 문서 가로 넘침·페이지 JS 오류 없음 |
+| `git diff --check` 및 허용 경로 확인 | 성공 |
+
+- 실패 이력: 최초 lint는 앞선 충돌 정리의 원본 백업 `.ts` 파일까지 검사해 충돌 표시를 발견했다. 그 백업 26개 파일을 원래 SHA-256과 대조한 뒤 `.snapshot` 확장자로 보존하고 manifest에 실제 백업 경로를 추가했다. 제품·lint 설정은 바꾸지 않고 재실행해 통과했다. 최초 실제 API 조회는 샌드박스 네트워크의 `EACCES`로 실패했다. 최초 전체 E2E도 실제 PokéAPI 사례가 실패했고 종료 처리가 지연돼 중단(종료 1)했다. 동일 설정의 네트워크 허용 재실행이 위 85개 전부 통과한 결과다. 실패·중단 실행을 PASS로 세지 않는다.
+- 증거: `.qa/task025-enable-generations-20261201/`에 lint/typecheck/test/build 로그, `vitest.json`, `e2e-network.{log,json}`, `live-smogon.log`, `browser-report.json`, 실제 PC·320px 화면 4장 및 원래 실패 로그를 보관했다. 실제 PC 기본·320px 메가 화면과 E2E의 320px 키보드 화면을 직접 시각 검토했다. preview 서버는 각 검증 종료 시 정리했다.
+- 상태는 **SELF_TESTED**다. `claude auth status`가 `loggedIn: false`여서 별도 Claude 독립 QA는 미실행이며 사람 승인은 남아 있다. 실제 모바일 기기·Safari·화면 낭독기·배포 origin은 미검증이다. 기존 QA 원문과 정식 TASK 상태는 변경하지 않았고 커밋·푸시·PR 생성·병합·배포는 수행하지 않았다. C-01 F-01 및 별도 PR #57의 반영은 이번 설정 활성화의 완료 여부와 별도로 추적한다.
+
+### Claude 독립 QA 및 PR 제출 — 2026-12-01
+
+- 사용자 후속 지시 `pr 해야 해야지 않아?`에 따라 이 변경의 커밋·푸시·develop 대상 PR 제출을 진행한다. 이어진 `잠시만`, `클로드로 qa 진행 해야지` 요청에 따라 PR 작업을 보류하고 Claude 독립 QA를 먼저 수행했다. 병합·배포는 승인 범위에 포함하지 않는다.
+- Orca Claude 독립 작업 `QA-TASK-025-SMOGON-SCOPE-20261201`의 판정은 **CR-025-SMOGON-SCOPE 변경분 PASS**다. 별도 Claude가 4개 파일의 diff와 실제 소비 경로를 읽고 직접 검증했다. 보고서 `.qa/task025-enable-generations-20261201/claude-qa.md`. QA 입력 manifest와 원본 4개 파일의 SHA-256 일치를 확인한 뒤, 이 결과 기록만 추가했다. 제품 2개·회귀 테스트의 QA 이후 변경은 없다.
+- Claude 직접 실행: lint/typecheck/build 종료 0, 관련 검사 182/182·전체 단위/통합 526/526, Smogon E2E 7/7(다중 세대 3개 포함, SKIPPED 0), 실제 API 4세대·대표 매핑 15건·361폼 × 4세대 캐시 불변, 실제 PC/320px 기본·메가X 4경로 모두 통과.
+- **전체 E2E 제약**: Claude의 전체 실행은 84개 통과·기존 `pokedex/list-return.spec.ts:24` 1개 실패로 종료 1이었다. 해당 스크롤 검사는 격리 재실행 2/2 통과했으며 기존 flaky로 보고됐다. 원래 전체 실행을 85개 PASS로 바꾸지 않는다. 또한 D: 여유 공간 부족(`ENOSPC`)으로 `CI=1` 표준 webServer 재빌드 실행이 실패해, 독립적으로 만든 이번 빌드의 수동 preview에서 검사했다. 구현자의 앞선 원래 설정 `CI=1` 전체 85/85 통과 기록과 이 결과를 구분한다.
+- Claude QA 중 제품·테스트·기존 증거는 변경되지 않았다. 다른 작업자의 미추적 TASK-006 QA·완료 근거 문서는 이번 PR에서 제외한다. 로컬 디스크 공간 확보, Safari·실기기·스크린리더·배포 origin 및 기능 오너 사람 승인은 남아 있다. C-01 F-01·별도 PR #57과 TASK-025 전체 인수를 이번 설정 변경의 PASS로 대체하지 않는다.
+
 ## D-05 로컬 변경 정리 및 이식 — 2026-11-25
 
 - 담당 성윤우(@yoonwoo2002), 구현 Codex / TASK-025·D-05 / FR-17·18, DR-08 / TC-06.
