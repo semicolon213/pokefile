@@ -1,0 +1,20 @@
+
+> pokefile@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 795 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.43 kB │ gzip:   0.85 kB
+dist/assets/index-N-Hm5Ijx.css   54.47 kB │ gzip:   9.00 kB
+dist/assets/moves-CfWIr4k4.js   108.34 kB │ gzip:  24.66 kB
+dist/assets/index-BXoZxauQ.js   802.98 kB │ gzip: 248.81 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 574ms
