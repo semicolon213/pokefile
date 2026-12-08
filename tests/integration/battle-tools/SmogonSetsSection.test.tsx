@@ -11,6 +11,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 function setup(data: unknown = SMOGON_FIXTURE) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity, gcTime: Infinity } } })
+  for (const generation of [9, 8, 7]) client.setQueryData(battleToolsQueryKeys.smogonSets(generation), [])
   if (data !== null) client.setQueryData(battleToolsQueryKeys.smogonSets(), normalizeGen6SmogonSets(data))
   const element = (formKey: FormKey = 'default', speciesName = 'charizard') => (
     <QueryClientProvider client={client}>
@@ -30,10 +31,10 @@ describe('실전 추천 세팅 화면 (TC-06·09)', () => {
     fireEvent.change(select, { target: { value: 'ou' } })
     const card = screen.getByRole('article', { name: 'Base attacker' })
     for (const label of ['성격', '특성', '도구', '노력치', '개체값', '기술']) expect(within(card).getByText(label)).toBeInTheDocument()
-    expect(within(card).getByText('Timid')).toBeInTheDocument()
-    expect(within(card).getByText('Modest')).toBeInTheDocument()
-    expect(within(card).getByText('Air Slash')).toBeInTheDocument()
-    expect(within(card).getByText('Roost')).toBeInTheDocument()
+    expect(within(card).getByText('겁쟁이')).toBeInTheDocument()
+    expect(within(card).getByText('조심')).toBeInTheDocument()
+    expect(within(card).getByText('에어슬래시')).toBeInTheDocument()
+    expect(within(card).getByText('날개쉬기')).toBeInTheDocument()
     expect(within(card).getByText('특수공격 252 / 스피드 252')).toBeInTheDocument()
     expect(within(card).getByText(/HP 252 \/ 특수공격 252/)).toBeInTheDocument()
     expect(within(card).getByText('공격 0')).toBeInTheDocument()
@@ -89,8 +90,8 @@ describe('실전 추천 세팅 화면 (TC-06·09)', () => {
     render(element())
     expect(screen.getByRole('status')).toHaveTextContent('실전 세팅을 불러오는 중입니다.')
     resolveFirst(new Response('', { status: 503 }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('실전 세팅을 불러오지 못했습니다.')
-    fireEvent.click(screen.getByRole('button', { name: '다시 시도' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('6세대 실전 세팅을 불러오지 못했습니다.')
+    fireEvent.click(screen.getByRole('button', { name: '6세대 다시 시도' }))
     await waitFor(() => expect(screen.getByRole('combobox')).toBeInTheDocument())
     expect(fetch).toHaveBeenCalledTimes(2)
     client.clear()

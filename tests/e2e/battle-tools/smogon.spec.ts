@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
   }
   await page.route('**/data/pokedex-index.json', respond)
   await page.route('https://pokeapi.co/api/v2/**', respond)
-  await page.route('https://data.pkmn.cc/sets/gen6.json', respond)
+  await page.route('https://data.pkmn.cc/sets/gen*.json', respond)
 })
 
 test('기본 → 메가X → 메가Y 전환과 URL 새로고침에서 정확한 세팅을 표시한다 (TC-06)', async ({ page }) => {
@@ -47,11 +47,11 @@ test('세팅 오류가 상세 화면을 중단시키지 않으며 재시도할 �
   })
   await page.goto('#/pokemon/6')
   const section = page.getByRole('region', { name: '실전 추천 세팅' })
-  await expect(section.getByRole('alert')).toHaveText('실전 세팅을 불러오지 못했습니다.')
+  await expect(section.getByRole('alert')).toHaveText('6세대 실전 세팅을 불러오지 못했습니다.')
   await expect(page.getByRole('heading', { level: 1, name: '리자몽' })).toBeVisible()
   await expect(page.getByRole('table', { name: '종족값 수치' })).toBeVisible()
   fails = false
-  await section.getByRole('button', { name: '다시 시도' }).click()
+  await section.getByRole('button', { name: '6세대 다시 시도' }).click()
   await section.getByRole('combobox').selectOption('ou')
   await expect(section.getByText('Base attacker', { exact: true })).toBeVisible()
 })
@@ -78,4 +78,23 @@ test('모바일에서 넘침 없이 키보드로 포맷을 선택한다 (TC-08)'
   const overflows = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
   expect(overflows).toBe(false)
   await section.screenshot({ path: testInfo.outputPath('smogon-mobile.png') })
+})
+
+test('기술·특성·성격·도구를 한국어로 표시하며 포맷 직접 선택과 영문 세팅명을 유지한다 (TASK-025 / TC-06·08)', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('#/pokemon/6')
+  const section = page.getByRole('region', { name: '실전 추천 세팅' })
+  const select = section.getByRole('combobox', { name: '대전 포맷' })
+  await expect(select).toHaveValue('')
+  await expect(section.getByRole('article')).toHaveCount(0)
+  await select.selectOption('ou')
+  const card = section.getByRole('article', { name: 'Base attacker' })
+  for (const label of ['화염방사', '에어슬래시', '날개쉬기', '맹화', '먹다남은음식', '생명의구슬', '겁쟁이', '조심']) {
+    await expect(card.getByText(label, { exact: true })).toHaveAttribute('lang', 'ko')
+  }
+  for (const label of ['Base attacker']) {
+    await expect(card.getByText(label, { exact: true })).toHaveAttribute('lang', 'en')
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await section.screenshot({ path: testInfo.outputPath('smogon-ko-320px.png') })
 })

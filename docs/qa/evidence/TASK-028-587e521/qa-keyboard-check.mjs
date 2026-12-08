@@ -1,0 +1,16 @@
+import { chromium } from 'playwright'
+const BASE = 'http://localhost:4173/pokefile/'
+const browser = await chromium.launch()
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage()
+await page.goto(BASE + '#/pokemon/6?form=mega-x')
+const portrait = page.getByRole('group', { name: '대표 이미지', exact: true })
+const toggle = portrait.getByRole('switch')
+await toggle.waitFor({ timeout: 15000 })
+await toggle.focus()
+const focused1 = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'))
+await page.keyboard.press('Enter')
+const checkedAfterEnter = await toggle.getAttribute('aria-checked')
+await page.keyboard.press('Space')
+const checkedAfterSpace = await toggle.getAttribute('aria-checked')
+console.log(JSON.stringify({ focused1, checkedAfterEnter, checkedAfterSpace }))
+await browser.close()
