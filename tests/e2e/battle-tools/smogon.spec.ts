@@ -79,3 +79,22 @@ test('모바일에서 넘침 없이 키보드로 포맷을 선택한다 (TC-08)'
   expect(overflows).toBe(false)
   await section.screenshot({ path: testInfo.outputPath('smogon-mobile.png') })
 })
+
+test('기술·특성·성격·도구를 한국어로 표시하며 포맷 직접 선택과 영문 세팅명을 유지한다 (TASK-025 / TC-06·08)', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('#/pokemon/6')
+  const section = page.getByRole('region', { name: '실전 추천 세팅' })
+  const select = section.getByRole('combobox', { name: '대전 포맷' })
+  await expect(select).toHaveValue('')
+  await expect(section.getByRole('article')).toHaveCount(0)
+  await select.selectOption('ou')
+  const card = section.getByRole('article', { name: 'Base attacker' })
+  for (const label of ['화염방사', '에어슬래시', '날개쉬기', '맹화', '먹다남은음식', '생명의구슬', '겁쟁이', '조심']) {
+    await expect(card.getByText(label, { exact: true })).toHaveAttribute('lang', 'ko')
+  }
+  for (const label of ['Base attacker']) {
+    await expect(card.getByText(label, { exact: true })).toHaveAttribute('lang', 'en')
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await section.screenshot({ path: testInfo.outputPath('smogon-ko-320px.png') })
+})
